@@ -1,5 +1,5 @@
 import { Router, type RequestHandler } from "express";
-import { login, signUp } from "../controller/auth-controller.js";
+import { login, signUp } from "../controller/auth.controller.js";
 import { authMiddleware } from "../middlewares/auth.middlewares.js";
 
 const authRouter: Router = Router();

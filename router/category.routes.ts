@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getCategories } from '../controller/category-controller.js';
+import { getCategories } from '../controller/category.controller.js';
 
 const router = Router();
 
