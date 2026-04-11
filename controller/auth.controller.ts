@@ -8,7 +8,7 @@ const JWT_SECRET = process.env.JWT_SECRET || "xullas_shu_kodlar";
 
 export const signUp = async (req: Request, res: Response) => {
   try {
-    const { fullName, email, password } = req.body;
+    const { fullName, email, password,role} = req.body;
     const existingUser = await User.findOne({ where: { email } });
     if (existingUser) {
       return res.status(400).json({ message: "Bu email bilan ro'yxatdan o'tilgan." });
@@ -17,7 +17,7 @@ export const signUp = async (req: Request, res: Response) => {
     const newUser = await User.create({ 
       fullName, 
       email, 
-      password: hashedPassword 
+      password: hashedPassword,
     });
 
     res.status(201).json({
@@ -25,7 +25,7 @@ export const signUp = async (req: Request, res: Response) => {
       user: { 
         id: newUser.id, 
         fullName: newUser.fullName, 
-        email: newUser.email 
+        email: newUser.email,
       }
     });
   } catch (error: any) {

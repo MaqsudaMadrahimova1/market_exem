@@ -15,6 +15,10 @@ User.init(
       defaultValue: DataTypes.UUIDV4,
       primaryKey: true,
     },
+    role: {
+        type: DataTypes.ENUM('user', 'admin'),
+        defaultValue: 'user'
+    },
     fullName: {
       type: DataTypes.STRING,
       allowNull: false,
@@ -27,6 +31,7 @@ User.init(
         isEmail: true,
       },
     },
+    
     password: {
       type: DataTypes.STRING,
       allowNull: false,

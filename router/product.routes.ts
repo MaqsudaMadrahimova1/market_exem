@@ -1,9 +1,9 @@
 import { Router } from 'express';
 import { getProducts } from '../controller/product.controller.js';
 
-const router = Router();
+const productRouter = Router();
 
 
-router.get('/', getProducts);
+productRouter.get('/', getProducts);
 
-export default router;
+export default productRouter;
